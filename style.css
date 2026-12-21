@@ -1,5 +1,232 @@
-@media screen and (max-width: 900px) {
-    body {
-        background-color: yellow;
-    }
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scrollbar-gutter: stable;
+	scroll-padding-top: 110px;
+}
+
+body {
+	font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+	margin: 0;
+	background: white;
+	color: #111;
+}
+
+section {
+	container-type: inline-size;
+	min-height: 100vh;
+	--edge: clamp(6px, 1vw, 16px);
+	padding: 0 var(--edge) var(--edge);
+	--clock-width: 90px;
+}
+
+.gallery {
+	display: grid;
+	justify-content: space-between;
+	--columns: 3;
+	--gap: clamp(4px, .8vw, 17px);
+	--cell: calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns));
+	grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+	grid-auto-rows: var(--cell);
+	grid-auto-flow: row dense;
+	gap: var(--gap);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+a:focus-visible {
+	outline: 2px dotted #111;
+}
+
+#y2021 {
+	background: linear-gradient(90deg, #939597 50%, #F5DF4D 50%);
+}
+
+#y2022 {
+	background: #6667AB;
+}
+
+#y2023 {
+	background: #BB2649;
+}
+
+#y2024 {
+	background: #FFBE98;
+}
+
+#y2025 {
+	background: #A47864;
+}
+
+#y2026 {
+	background: #F0EEE9;
+}
+
+section[id^="y"] {
+	isolation: isolate;
+}
+
+#now {
+	background: #000;
+}
+
+html.now {
+	background: #000;
+}
+
+.watch-row {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background: inherit;
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, var(--clock-width)));
+	justify-content: center;
+	gap: 6px;
+	padding: var(--edge) 0 4px;
+}
+
+.watch-button {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	aspect-ratio: 1;
+}
+
+section[id^="y"] .watch-button {
+	mix-blend-mode: multiply;
+}
+
+#now .watch-button:focus-visible {
+	outline-color: white;
+}
+
+img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.toggle {
+	cursor: pointer;
+}
+
+.toggle input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	z-index: 1;
+	cursor: pointer;
+}
+
+.toggle input:checked + img {
+	visibility: hidden;
+}
+
+.toggle:focus-within {
+	outline: 2px dotted white;
+}
+
+#now img {
+	background: white;
+	filter: invert(1);
+}
+
+.gallery img {
+	transform: scale(0.924);
+}
+
+.gallery > li {
+	position: relative;
+	min-width: 0;
+	min-height: 0;
+	place-self: stretch;
+}
+
+.gallery > li > a,
+.gallery > li > .toggle {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+
+section[id^="y"] .gallery > li a {
+	mix-blend-mode: multiply;
+}
+
+.gallery .medium {
+	grid-column: span 2;
+	grid-row: span 2;
+}
+
+.gallery .large {
+	grid-column: span 3;
+	grid-row: span 3;
+}
+
+@container (min-width: 600px) {
+	.gallery { --columns: 4; }
+}
+
+@container (min-width: 750px) {
+	.gallery { --columns: 5; }
+}
+
+@container (min-width: 900px) {
+	.gallery { --columns: 6; }
+}
+
+@container (min-width: 1050px) {
+	.gallery { --columns: 7; }
+}
+
+@container (min-width: 1200px) {
+	.gallery { --columns: 8; }
+}
+
+@container (min-width: 1350px) {
+	.gallery { --columns: 9; }
+}
+
+@container (min-width: 1500px) {
+	.gallery { --columns: 10; }
+}
+
+@container (min-width: 1650px) {
+	.gallery { --columns: 11; }
+}
+
+@container (min-width: 1800px) {
+	.gallery { --columns: 12; }
+}
+
+@container (min-width: 1950px) {
+	.gallery { --columns: 13; }
+}
+
+@container (min-width: 2100px) {
+	.gallery { --columns: 14; }
+}
+
+@container (min-width: 2250px) {
+	.gallery { --columns: 15; }
+}
+
+@container (min-width: 2400px) {
+	.gallery { --columns: 16; }
+}
+
+@container (max-width: 749px) {
+	.gallery { --columns: 5; }
+}
+
+@container (max-width: 499px) {
+	.gallery { --columns: 3; }
 }
